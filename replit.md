@@ -16,6 +16,21 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### Queen of Peace Montessori (`artifacts/qop-montessori`)
+- **Type**: react-vite, served at `/`
+- **Purpose**: Premium marketing website for Queen of Peace Montessori Adolescent Program
+- **Features**: Hero with photo placeholders, lead capture form, programs grid, tuition cards, testimonials, curriculum table, admissions steps, marquee quotes strip
+- **Key files**: `src/pages/Home.tsx`, `src/index.css`
+- **Colors**: Forest green (#2c4a2e), Gold (#b8933a), Parchment (#f5efe0), Terra cotta (#8b4a2b)
+- **Fonts**: Cormorant Garamond, Cinzel, Crimson Pro (Google Fonts)
+- **Placeholders**: Photo placeholders throughout (dashed gold border) ready to swap with real images
+
+### API Server (`artifacts/api-server`)
+- **Type**: Express 5 API server, served at `/api`
+- **Purpose**: Backend API (currently minimal — health check only)
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages

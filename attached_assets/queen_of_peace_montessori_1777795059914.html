@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Queen of Peace Montessori Adolescent Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+<style>
+  /* ─── TOKENS ─────────────────────────────────────────── */
+  :root {
+    --parchment: #f5efe0;
+    --parchment-dark: #ede3c8;
+    --gold:      #b8933a;
+    --gold-lt:   #d4ae5a;
+    --forest:    #2c4a2e;
+    --forest-lt: #3d6640;
+    --terra:     #8b4a2b;
+    --ink:       #1c1a14;
+    --mist:      #e8e0d0;
+    --white:     #fdfaf3;
+  }
+
+  /* ─── RESET ──────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ─── UTILITY ────────────────────────────────────────── */
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  .gold-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 1rem 0 2rem;
+  }
+
+  /* ─── ANIMATED GRAIN OVERLAY ─────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(245, 239, 224, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--gold);
+    padding: 1rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    color: var(--forest);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ─── HERO ───────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--forest);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 8rem 4rem 6rem;
+    position: relative;
+    clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%);
+    z-index: 2;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L35 25 L55 25 L40 37 L46 57 L30 45 L14 57 L20 37 L5 25 L25 25Z' fill='none' stroke='%23b8933a' stroke-width='0.3' opacity='0.15'/%3E%3C/svg%3E") repeat;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold-lt);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-lt);
+  }
+  .hero-motto {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin: 1.5rem 0 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--gold);
+    color: var(--forest);
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+  .hero-cta:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+  .hero-right {
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-end;
+    padding: 8rem 4rem 6rem 6rem;
+    position: relative;
+  }
+  .hero-quote-block {
+    max-width: 420px;
+    opacity: 0;
+    animation: fadeUp 0.9s 1s forwards;
+  }
+  .hero-quote-block blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--forest);
+    line-height: 1.5;
+    border-left: 3px solid var(--gold);
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .hero-quote-block cite {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+
+  /* Ornamental cross */
+  .hero-ornament {
+    position: absolute;
+    bottom: 3rem; right: 3rem;
+    font-size: 4rem;
+    color: var(--gold);
+    opacity: 0.15;
+    font-family: serif;
+  }
+
+  /* ─── INTRO BAND ─────────────────────────────────────── */
+  .intro-band {
+    background: var(--forest);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .intro-band p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--parchment);
+    max-width: 860px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+  .intro-band strong { color: var(--gold-lt); font-style: normal; }
+
+  /* ─── MISSION ────────────────────────────────────────── */
+  .mission {
+    padding: 7rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .mission-left { position: sticky; top: 8rem; }
+  .mission-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    font-weight: 700;
+    color: var(--mist);
+    line-height: 1;
+    margin-bottom: -1rem;
+  }
+  .mission-right h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 400;
+    color: var(--forest);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .mission-right p { color: #3a3628; margin-bottom: 1.25rem; font-size: 1.05rem; }
+
+  /* ─── PROGRAMS GRID ──────────────────────────────────── */
+  .programs {
+    background: var(--parchment-dark);
+    padding: 7rem 2rem;
+  }
+  .programs-header { text-align: center; margin-bottom: 4rem; }
+  .programs-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 400;
+    color: var(--forest);
+  }
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .program-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    border-top: 3px solid var(--gold);
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .program-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(44,74,46,0.12); }
+  .program-card .icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .program-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    color: var(--forest);
+    margin-bottom: 0.75rem;
+  }
+  .program-card p { font-size: 0.95rem; color: #4a4535; line-height: 1.7; }
+
+  /* ─── TUITION SECTION ────────────────────────────────── */
+  .tuition {
+    padding: 7rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .tuition-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 400;
+    color: var(--forest);
+    margin-bottom: 1rem;
+  }
+  .tuition-text p { font-size: 1rem; color: #3a3628; margin-bottom: 1rem; }
+  .tuition-cards { display: flex; flex-direction: column; gap: 1.25rem; }
+  .tuition-card {
+    background: var(--forest);
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .tuition-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold);
+  }
+  .tuition-card-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--parchment);
+    line-height: 1.6;
+  }
+  .tuition-card-label span {
+    display: block;
+    font-size: 0.6rem;
+    color: var(--gold);
+    margin-top: 0.25rem;
+  }
+  .tuition-card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--gold-lt);
+    white-space: nowrap;
+  }
+
+  /* ─── QUOTES STRIP ───────────────────────────────────── */
+  .quotes-strip {
+    background: var(--terra);
+    padding: 5rem 2rem;
+    overflow: hidden;
+    position: relative;
+  }
+  .quotes-strip::before {
+    content: '✦ ✦ ✦';
+    position: absolute; top: 1.5rem; left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    letter-spacing: 1em;
+    color: rgba(255,255,255,0.3);
+  }
+  .quotes-track {
+    display: flex;
+    gap: 4rem;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  .quotes-track:hover { animation-play-state: paused; }
+  .quote-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--white);
+    white-space: normal;
+    max-width: 420px;
+    flex-shrink: 0;
+    line-height: 1.5;
+  }
+  .quote-item::before { content: '\201C'; font-size: 2rem; color: var(--gold-lt); line-height: 0; vertical-align: -0.5rem; margin-right: 0.25rem; }
+
+  /* ─── FAITH & FARMING ────────────────────────────────── */
+  .pillars {
+    padding: 7rem 2rem;
+    background: var(--white);
+  }
+  .pillars-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+  }
+  .pillar h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 400;
+    color: var(--forest); margin-bottom: 0.5rem;
+  }
+  .pillar p { font-size: 1rem; color: #3a3628; margin-top: 1.25rem; }
+  .pillar-icon {
+    font-size: 3rem; margin-bottom: 1rem; display: block;
+  }
+
+  /* ─── TESTIMONIALS ───────────────────────────────────── */
+  .testimonials {
+    padding: 7rem 2rem;
+    background: var(--parchment-dark);
+  }
+  .testimonials-header { text-align: center; margin-bottom: 4rem; }
+  .testimonials-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 400; color: var(--forest);
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .testimonial-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.25;
+    position: absolute;
+    top: 1rem; left: 1.5rem;
+    line-height: 1;
+  }
+  .testimonial-card p {
+    font-style: italic; font-size: 0.97rem;
+    color: #3a3628; line-height: 1.8;
+    position: relative; z-index: 1;
+  }
+  .testimonial-card .name {
+    margin-top: 1.25rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  /* ─── ADMISSIONS ─────────────────────────────────────── */
+  .admissions {
+    background: var(--forest);
+    padding: 7rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .admissions::before {
+    content: 'MAP';
+    position: absolute;
+    right: -1rem; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .admissions-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    position: relative; z-index: 2;
+  }
+  .admissions h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 400;
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .admissions p { color: var(--parchment); font-size: 1rem; margin-bottom: 1.25rem; }
+  .admissions-steps { list-style: none; }
+  .admissions-steps li {
+    display: flex; gap: 1.25rem;
+    align-items: flex-start;
+    color: var(--parchment);
+    font-size: 0.97rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(184,147,58,0.2);
+  }
+  .admissions-steps li:last-child { border-bottom: none; }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--gold);
+    line-height: 1; flex-shrink: 0;
+    width: 2.5rem;
+  }
+  .admissions-cta { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1.5rem; }
+  .cta-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem 2.25rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: none;
+  }
+  .cta-btn-primary { background: var(--gold); color: var(--forest); }
+  .cta-btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+  .cta-btn-outline {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+  }
+  .cta-btn-outline:hover { background: var(--gold); color: var(--forest); }
+  .contact-info {
+    margin-top: 2rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--gold-lt);
+    line-height: 2;
+  }
+  .contact-info a { color: inherit; text-decoration: none; }
+  .contact-info a:hover { color: var(--white); }
+
+  /* ─── CURRICULUM TABLE ───────────────────────────────── */
+  .curriculum {
+    padding: 7rem 2rem;
+    background: var(--parchment);
+  }
+  .curriculum-header { text-align: center; margin-bottom: 4rem; }
+  .curriculum-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 400; color: var(--forest);
+  }
+  .table-wrap { max-width: 1100px; margin: 0 auto; overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  thead { background: var(--forest); }
+  thead th {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-lt);
+    padding: 1.25rem 1rem;
+    text-align: left;
+    border-right: 1px solid rgba(184,147,58,0.2);
+  }
+  thead th:last-child { border-right: none; }
+  tbody tr { border-bottom: 1px solid var(--mist); }
+  tbody tr:hover { background: var(--parchment-dark); }
+  tbody td {
+    padding: 1rem;
+    color: #3a3628;
+    border-right: 1px solid var(--mist);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tbody td:first-child {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--forest);
+    font-weight: 600;
+  }
+  tbody td:last-child { border-right: none; }
+
+  /* ─── FOOTER ─────────────────────────────────────────── */
+  footer {
+    background: var(--ink);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .footer-motto {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--parchment);
+    opacity: 0.6;
+    margin-bottom: 2rem;
+  }
+  .footer-links {
+    display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .footer-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--parchment);
+    opacity: 0.4;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .footer-links a:hover { opacity: 1; }
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--parchment);
+    opacity: 0.3;
+  }
+
+  /* ─── ANIMATIONS ─────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { clip-path: none; padding: 7rem 2rem 4rem; }
+    .hero-right { padding: 3rem 2rem 5rem; }
+    .mission, .tuition, .pillars-inner, .admissions-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .programs-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .mission-left { position: static; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">✦ Queen of Peace MAP</a>
+  <div class="nav-links">
+    <a href="#mission">Mission</a>
+    <a href="#programs">Programs</a>
+    <a href="#faith">Faith & Farm</a>
+    <a href="#testimonials">Stories</a>
+    <a href="#admissions">Admissions</a>
+    <a href="#curriculum">Curriculum</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">✦ Point Marion, PA – Morgantown, WV Area ✦</div>
+    <h1 class="hero-title">
+      Queen of Peace<br><em>Montessori</em><br>Adolescent Program
+    </h1>
+    <div class="hero-motto">Pax et Reconcilatio — Peace & Reconciliation</div>
+    <a class="hero-cta" href="#admissions">Enroll for Fall 2026 →</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-quote-block">
+      <blockquote>
+        "The greatest sign of success for a teacher… is to be able to say, 'The children are now working as if I did not exist.'"
+      </blockquote>
+      <cite>— Dr. Maria Montessori</cite>
+    </div>
+    <div class="hero-ornament">✟</div>
+  </div>
+</section>
+
+<!-- INTRO BAND -->
+<div class="intro-band">
+  <p>A classically structured <strong>Montessori hybrid micro-school</strong> in the tradition of the Catholic Church — blending faith, farming, and the full flowering of the adolescent mind. Classes begin <strong>August 25, 2026</strong>. Enrollment limited to <strong>10 students</strong>.</p>
+</div>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-left reveal">
+    <div class="mission-number">01</div>
+    <div class="section-label">Our Mission</div>
+    <div class="gold-line"></div>
+  </div>
+  <div class="mission-right reveal">
+    <h2>Forming the whole person — mind, body, soul, and hands</h2>
+    <p>The Queen of Peace Montessori Adolescent Program serves students ages 10–13 in a multi-aged classroom rooted in Dr. Montessori's Third Plane of Development. We honor the child's individual conscience, free will, and divine calling.</p>
+    <p>Faith is taught through the <em>Catechesis of the Good Shepherd</em> — a 70-year ecumenical program drawing students into relationship with the Heart of Jesus. The timeline of history melds secular and Christian heritage into one seamless study of civilization.</p>
+    <p>Our motto is <strong>Pax et Reconcilatio</strong>. Our patron is Mary, Queen of Peace. Our model is the rhythm of work, prayer, and study found in the discipline of the monastery — and mirrored in the natural world.</p>
+    <p>"<em>One test of the correctness of educational procedure is the happiness of the child.</em>" — Dr. Montessori</p>
+  </div>
+</section>
+
+<!-- PROGRAMS GRID -->
+<section class="programs" id="programs">
+  <div class="programs-header reveal">
+    <div class="section-label">What We Offer</div>
+    <div class="gold-line" style="margin: 1rem auto 1.5rem;"></div>
+    <h2>A Full Life of Learning</h2>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card reveal">
+      <span class="icon">🌿</span>
+      <h3>Agricultural Work-Tuition</h3>
+      <p>Following the Cristo Rey model, students ages 12+ work one day per week on a real farm — learning profitable, regenerative small-scale agriculture that transfers directly to life skills.</p>
+    </div>
+    <div class="program-card reveal">
+      <span class="icon">📖</span>
+      <h3>Classical Montessori Academics</h3>
+      <p>Four days of integrated study: Latin, literature, mathematics, science, art, music, drama, and history — all woven into a single cosmic curriculum free of rigid subject silos.</p>
+    </div>
+    <div class="program-card reveal">
+      <span class="icon">✟</span>
+      <h3>Faith Formation</h3>
+      <p>Daily student-led liturgical prayer, weekly Catechesis of the Good Shepherd, biweekly Mass, and quarterly Eucharistic adoration shape a life anchored in Christ.</p>
+    </div>
+    <div class="program-card reveal">
+      <span class="icon">🎭</span>
+      <h3>Arts & Drama</h3>
+      <p>Calligraphy, art appreciation, period costumes, nature drawing, music fundamentals, recorder basics, and an annual dramatic production cultivate the full aesthetic imagination.</p>
+    </div>
+    <div class="program-card reveal">
+      <span class="icon">🔭</span>
+      <h3>Nature & Science</h3>
+      <p>Earth Science, Astronomy, Biology, Chemistry, Nutrition, and Environmental Science — anchored in outdoor nature study with drawing, observation, and scientific skill-building.</p>
+    </div>
+    <div class="program-card reveal">
+      <span class="icon">🔨</span>
+      <h3>Practical Life & Trades</h3>
+      <p>Mechanical skills, carpentry, and home repair are taught at upper levels — honoring Montessori's conviction that all noble work requires both head and hands working together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TUITION -->
+<section class="tuition" id="tuition">
+  <div class="tuition-text reveal">
+    <div class="section-label">Tuition & Enrollment</div>
+    <div class="gold-line"></div>
+    <h2>Accessible Education, Rooted in Work</h2>
+    <p>We believe a quality Montessori education should be within reach of every family. For older students, the work-tuition model means no tuition at all — their labor is their fee.</p>
+    <p>A one-time <strong>book and supply fee of $400</strong> applies to all students. Financial needs are discussed individually — no family turned away for lack of funds.</p>
+    <p>Classes for ages 10–11 meet <strong>Tuesday–Thursday, 8:30–3:30</strong>. Ages 12–13 meet <strong>Tuesday–Friday, 8:30–3:30</strong> plus Monday farm work.</p>
+  </div>
+  <div class="tuition-cards reveal">
+    <div class="tuition-card">
+      <div class="tuition-card-label">
+        Grades 4–6 (Ages 10–11)
+        <span>Tue–Thu · 3 days/week</span>
+      </div>
+      <div class="tuition-card-price">$1,100<span style="font-size:1rem;color:var(--parchment)">/semester</span></div>
+    </div>
+    <div class="tuition-card">
+      <div class="tuition-card-label">
+        Grades 7–8 (Ages 12–13)
+        <span>Tue–Fri + Monday farm · Work-Tuition</span>
+      </div>
+      <div class="tuition-card-price" style="font-size:1.4rem;letter-spacing:-0.01em;">No Tuition</div>
+    </div>
+    <div class="tuition-card">
+      <div class="tuition-card-label">
+        Book & Supply Fee
+        <span>All students · One-time per year</span>
+      </div>
+      <div class="tuition-card-price">$400</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES MARQUEE -->
+<div class="quotes-strip" aria-label="Montessori quotes">
+  <div class="quotes-track">
+    <div class="quote-item">Help us, O God, to enter into the secret of childhood, so that we may know, love and serve the child...</div>
+    <div class="quote-item">Men with hands and no head, and men with head and no hands, are equally out of place in the modern community.</div>
+    <div class="quote-item">All work is noble; the only ignoble thing is to live without working.</div>
+    <div class="quote-item">One test of the correctness of educational procedure is the happiness of the child.</div>
+    <div class="quote-item">We shall walk together on this path of life, for all things are part of the universe and are connected with each other.</div>
+    <!-- Duplicate for seamless loop -->
+    <div class="quote-item">Help us, O God, to enter into the secret of childhood, so that we may know, love and serve the child...</div>
+    <div class="quote-item">Men with hands and no head, and men with head and no hands, are equally out of place in the modern community.</div>
+    <div class="quote-item">All work is noble; the only ignoble thing is to live without working.</div>
+    <div class="quote-item">One test of the correctness of educational procedure is the happiness of the child.</div>
+    <div class="quote-item">We shall walk together on this path of life, for all things are part of the universe and are connected with each other.</div>
+  </div>
+</div>
+
+<!-- FAITH & FARMING -->
+<section class="pillars" id="faith">
+  <div class="pillars-inner">
+    <div class="pillar reveal">
+      <span class="pillar-icon">⛪</span>
+      <div class="section-label">Faith</div>
+      <div class="gold-line"></div>
+      <h2>The Catechesis of the Good Shepherd</h2>
+      <p>This 70-year ecumenical program draws students to the Heart of Jesus through carefully prepared atrium materials, Scripture, liturgy, and prayer — meeting once per week in a quiet, contemplative setting.</p>
+      <p>Saints, prophets, and men and women of virtue are studied in the context of a living chronological timeline — from Moses and Isaiah through the Church Fathers and into the modern day.</p>
+      <p>Our daily rhythm opens and closes with student-led prayer services patterned after the Liturgy of the Mass, with Bible readings, Church Fathers, and sacred music.</p>
+    </div>
+    <div class="pillar reveal">
+      <span class="pillar-icon">🌾</span>
+      <div class="section-label">Farming</div>
+      <div class="gold-line"></div>
+      <h2>Regenerative Agriculture as Formation</h2>
+      <p>The United States has lost half its farmers in 20 years. Two-thirds of those still farming are over 55. We believe the next generation must learn to grow food — not as nostalgia, but as stewardship of creation and human dignity.</p>
+      <p>Students follow the lead of innovative regenerative farmers, learning profitable small-scale methods that can sustain families and communities. As Pope Benedict XVI reminded us: nourishment touches the fundamental right to life.</p>
+      <p>St. Hildegard of Bingen — herbalist, prophetess, and gardener — prophesied a future time of <em>Viriditas</em>, a great Greenness. We take that vision seriously.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header reveal">
+    <div class="section-label">Student Stories</div>
+    <div class="gold-line" style="margin: 1rem auto 1.5rem;"></div>
+    <h2>Lives Changed</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <p>She never finished school but found stable work and became a talented horsewoman. The program gave her a foundation no other school had offered — and she carried it with her.</p>
+      <div class="name">Agatha — Grade 4 through 10</div>
+    </div>
+    <div class="testimonial-card reveal">
+      <p>She was always at the principal's office. After joining the School of Our Lady, she graduated from public high school with strong marks in Spanish — a language she began here.</p>
+      <div class="name">Erika — Works in Hospitality</div>
+    </div>
+    <div class="testimonial-card reveal">
+      <p>"The School of Our Lady turned her life around." She came on a court order having attended only 2 days of school the prior year — and left inspired to pursue nursing.</p>
+      <div class="name">Nelly — Her Grandmother's Words</div>
+    </div>
+    <div class="testimonial-card reveal">
+      <p>A video game addict required to leave electronics at home. Project-based work revealed a new vision of education. He memorized the Nunc Dimittis and pursued Latin for a future in medicine.</p>
+      <div class="name">George — Aspiring Medical Professional</div>
+    </div>
+    <div class="testimonial-card reveal">
+      <p>She came because her mother wanted Catholic school. She never smiled in public school. The joy she discovered here was remarkable — and she remains active in her parish to this day.</p>
+      <div class="name">Lily — Active Parishioner</div>
+    </div>
+    <div class="testimonial-card reveal" style="background: var(--forest); border-bottom-color: var(--gold);">
+      <p style="color: var(--parchment);">This program has operated since 2012 as the School of Our Lady. Each student is received as a unique vocation — not a problem to be managed, but a soul to be formed.</p>
+      <div class="name" style="color: var(--gold-lt);">MaryAn — Administrator</div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section class="admissions" id="admissions">
+  <div class="admissions-inner">
+    <div>
+      <div class="section-label" style="color: var(--gold);">How to Enroll</div>
+      <div class="gold-line"></div>
+      <h2>Admissions Process</h2>
+      <p>We welcome students of all backgrounds — all faiths or none. Students with intellectual or physical differences are warmly invited. Our process is simple and personal.</p>
+      <ol class="admissions-steps">
+        <li><span class="step-num">1</span><span>Contact the administrator by phone or email to introduce your family and schedule a visit.</span></li>
+        <li><span class="step-num">2</span><span>Student completes a math placement test (RightStart™) and an oral spelling assessment to determine level.</span></li>
+        <li><span class="step-num">3</span><span>Submit copies of prior academic or standardized test results (Seton Educational or equivalent accepted).</span></li>
+        <li><span class="step-num">4</span><span>Complete the enrollment application with the $400 book and supply fee to secure your student's place.</span></li>
+        <li><span class="step-num">5</span><span>Discuss financial arrangements as needed — no family will be turned away for financial hardship alone.</span></li>
+      </ol>
+    </div>
+    <div>
+      <div class="section-label" style="color: var(--gold);">Get in Touch</div>
+      <div class="gold-line"></div>
+      <h2>Ready to Begin?</h2>
+      <p>Help your child MAP out a solid, faith-filled life in Christ Jesus. Classes begin <strong style="color: var(--gold-lt);">August 25, 2026</strong>. Enrollment is limited to 10 students.</p>
+      <div class="admissions-cta">
+        <a class="cta-btn cta-btn-primary" href="tel:5408107814">📞 Call 540-810-7814</a>
+        <a class="cta-btn cta-btn-outline" href="mailto:QueenofPeaceMAP@proton.me">✉ QueenofPeaceMAP@proton.me</a>
+      </div>
+      <div class="contact-info">
+        <div>📍 Point Marion, PA – Morgantown, WV Area</div>
+        <div>🗓 Parents may visit any time after Oct. 15</div>
+        <div>🌐 <a href="http://christthekingep.wordpress.com" target="_blank">christthekingep.wordpress.com</a></div>
+      </div>
+      <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--parchment); opacity: 0.7;">
+        <em>The administrator, MaryAn, is a mother of six, veteran, healthcare professional, and farmer who has homeschooled, started cooperatives, and spent years preparing to guide the next generation into who they were meant to be.</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM TABLE -->
+<section class="curriculum" id="curriculum">
+  <div class="curriculum-header reveal">
+    <div class="section-label">Future Expansion Scope</div>
+    <div class="gold-line" style="margin: 1rem auto 1.5rem;"></div>
+    <h2>Full Curriculum Overview</h2>
+  </div>
+  <div class="table-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>Ages 3–6 · Preschool</th>
+          <th>Ages 6–9 · Early Grammar</th>
+          <th>Ages 9–12 · Upper Grammar</th>
+          <th>Ages 12–15 · Logic</th>
+          <th>Ages 15–18 · Rhetoric</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>English</td>
+          <td>Oral Language, Phonics intro, Poetry, Rhyming</td>
+          <td>Phonics, Spelling, Beginning Composition, Handwriting</td>
+          <td>Spelling, Advanced Phonetics, Stylistic Composition, Grammar, Calligraphy</td>
+          <td>Literary styles & forms of composition</td>
+          <td>Research papers & proper citations</td>
+        </tr>
+        <tr>
+          <td>Mathematics</td>
+          <td>Level A–B</td>
+          <td>Levels A–D, Math Games</td>
+          <td>Levels D–F, Math Games</td>
+          <td>Geometry, Trig., Algebra I/II</td>
+          <td>Algebra I/II, Bookkeeping, Statistics, Calculus or Physics</td>
+        </tr>
+        <tr>
+          <td>Language</td>
+          <td>Conversational Spanish</td>
+          <td>Latin, Latin Roots & Hymns</td>
+          <td>Latin & Grammar, Greek Roots</td>
+          <td>Latin / Greek</td>
+          <td>Modern Language</td>
+        </tr>
+        <tr>
+          <td>Science</td>
+          <td>Plant & Animal Kingdom, Botany</td>
+          <td>Nature Study, Astronomy, Insects, Birds</td>
+          <td>Trees, Natural History, History of Medicine</td>
+          <td>Physics intro, General Chemistry, General Biology</td>
+          <td>Physics, Earth Science, Elective</td>
+        </tr>
+        <tr>
+          <td>Social Studies</td>
+          <td>Occupations where I live</td>
+          <td>American History, U.S. States (1300–present)</td>
+          <td>Ancient/O.T., Roman/N.T., Medieval</td>
+          <td>World Cultures, Ancient, Church History</td>
+          <td>American 1300–1900, American 1900–1950, Modern</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">✟ Queen of Peace Montessori Adolescent Program ✟</div>
+  <div class="footer-motto">Pax et Reconcilatio — Peace and Reconciliation</div>
+  <div class="footer-links">
+    <a href="#mission">Mission</a>
+    <a href="#programs">Programs</a>
+    <a href="#faith">Faith & Farm</a>
+    <a href="#testimonials">Stories</a>
+    <a href="#admissions">Admissions</a>
+    <a href="#curriculum">Curriculum</a>
+    <a href="mailto:QueenofPeaceMAP@proton.me">Email Us</a>
+  </div>
+  <div class="footer-copy">© 2026 School of Our Lady, Queen of Peace and Reconciliation, Inc. — 540-810-7814</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
