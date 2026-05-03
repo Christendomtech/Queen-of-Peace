@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 
-import img7 from "@assets/homepage7_1777797650795.jpg";
-import img32 from "@assets/homepage32_1777797650796.jpg";
-import img4 from "@assets/homepage4_1777797650796.jpg";
-import img5 from "@assets/homepage5_1777797650796.jpg";
-import img6 from "@assets/homepage6_1777797650797.jpg";
-import img11 from "@assets/homepage11_1777797650797.jpg";
+const imgHero = "/photos/hero.jpg";
+const imgBuilding = "/photos/building.jpg";
+const imgCarpentry = "/photos/carpentry.jpg";
+const imgBlueberries = "/photos/blueberries.jpg";
+const imgCow = "/photos/cow.jpg";
+const imgTimeline = "/photos/timeline.jpg";
+const imgBooks = "/photos/books.jpg";
+const imgBanner = "/photos/banner.jpg";
 
 interface FormData {
   name: string;
@@ -154,8 +156,8 @@ export default function Home() {
         </div>
         <div className="hero-right">
           {/* Hero photo — full-bleed, fills the right column */}
-          <div className="hero-photo-wrap anim-fade-up-3">
-            <img src={img7} alt="Queen of Peace Montessori students" className="hero-photo" />
+          <div className="hero-photo-wrap">
+            <img src={imgHero} alt="Students with calf on the farm" className="hero-photo" />
             <div className="hero-photo-overlay" />
           </div>
           <div className="hero-quote-block anim-fade-up-5">
@@ -212,7 +214,7 @@ export default function Home() {
           </blockquote>
           {/* Mission section photo */}
           <div style={{ marginTop: "2rem" }} className="site-photo-frame">
-            <img src={img4} alt="Students learning together" className="site-photo" />
+            <img src={imgBuilding} alt="The school building" className="site-photo" />
           </div>
         </div>
       </section>
@@ -220,13 +222,13 @@ export default function Home() {
       {/* PHOTO GALLERY STRIP — 3 images across full width */}
       <div className="photo-strip reveal">
         <div className="photo-strip-item">
-          <img src={img32} alt="Program life" />
+          <img src={imgCarpentry} alt="Students building with wood" />
         </div>
         <div className="photo-strip-item">
-          <img src={img11} alt="Students at work" />
+          <img src={imgBlueberries} alt="Blueberries on the vine" />
         </div>
         <div className="photo-strip-item photo-strip-item--overlay">
-          <img src={img5} alt="School community" />
+          <img src={imgCow} alt="Student with cows on the farm" />
           <div className="photo-strip-caption">
             <div className="section-label" style={{ color: "var(--gold-lt)" }}>Est. 2012</div>
             <p style={{ fontFamily: "Cormorant Garamond, serif", fontStyle: "italic", color: "var(--cream)", fontSize: "1.15rem", lineHeight: 1.5 }}>
@@ -352,7 +354,7 @@ export default function Home() {
             <p>Saints, prophets, and men and women of virtue are studied in the context of a living chronological timeline — from Moses and Isaiah through the Church Fathers and into the modern day.</p>
             <p>Our daily rhythm opens and closes with student-led prayer services patterned after the Liturgy of the Mass, with Bible readings, Church Fathers, and sacred music.</p>
             <div className="site-photo-frame" style={{ marginTop: "2rem" }}>
-              <img src={img6} alt="Faith formation and chapel" className="site-photo" />
+              <img src={imgTimeline} alt="Montessori history timeline materials" className="site-photo" />
             </div>
           </div>
           <div className="pillar reveal">
@@ -364,7 +366,7 @@ export default function Home() {
             <p>Students follow the lead of innovative regenerative farmers, learning profitable small-scale methods that can sustain families and communities. As Pope Benedict XVI reminded us: nourishment touches the fundamental right to life.</p>
             <p>St. Hildegard of Bingen — herbalist, prophetess, and gardener — prophesied a future time of <em>Viriditas</em>, a great Greenness. We take that vision seriously.</p>
             <div className="site-photo-frame" style={{ marginTop: "2rem" }}>
-              <img src={img5} alt="Students working on the farm" className="site-photo" />
+              <img src={imgBooks} alt="Regenerative farming books" className="site-photo" />
             </div>
           </div>
         </div>
@@ -472,7 +474,7 @@ export default function Home() {
 
       {/* FINAL CTA with full-bleed background image */}
       <section className="final-cta-section reveal">
-        <img src={img32} alt="" className="final-cta-bg" aria-hidden="true" />
+        <img src={imgBanner} alt="" className="final-cta-bg" aria-hidden="true" />
         <div className="final-cta-overlay" />
         <div className="final-cta-content">
           <div className="section-label" style={{ color: "var(--gold-lt)" }}>Don't Wait</div>
