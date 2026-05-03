@@ -1,13 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
-function PhotoPlaceholder({ height = 280, label = "Photo Placeholder" }: { height?: number; label?: string }) {
-  return (
-    <div className="photo-placeholder" style={{ height }}>
-      <span className="photo-placeholder-icon">🖼</span>
-      <span className="photo-placeholder-text">{label}</span>
-    </div>
-  );
-}
+import img7 from "@assets/homepage7_1777797650795.jpg";
+import img32 from "@assets/homepage32_1777797650796.jpg";
+import img4 from "@assets/homepage4_1777797650796.jpg";
+import img5 from "@assets/homepage5_1777797650796.jpg";
+import img6 from "@assets/homepage6_1777797650797.jpg";
+import img11 from "@assets/homepage11_1777797650797.jpg";
 
 interface FormData {
   name: string;
@@ -96,7 +94,6 @@ function LeadForm() {
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
-  const revealRefs = useRef<HTMLElement[]>([]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -137,13 +134,13 @@ export default function Home() {
       </nav>
 
       {/* URGENCY BAND */}
-      <div className="urgency-band" style={{ marginTop: "3rem" }}>
+      <div className="urgency-band" style={{ marginTop: "3.5rem" }}>
         <p>Classes begin <strong>August 25, 2026</strong> — Limited to <strong>10 students</strong></p>
         <a href="#inquire">Reserve Your Child's Place →</a>
       </div>
 
       {/* HERO */}
-      <section className="hero" style={{ marginTop: 0 }}>
+      <section className="hero">
         <div className="hero-left">
           <div className="hero-eyebrow anim-fade-up-1">✦ Point Marion, PA – Morgantown, WV Area ✦</div>
           <h1 className="hero-title anim-fade-up-2">
@@ -156,8 +153,10 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-right">
-          <div className="anim-fade-up-3">
-            <PhotoPlaceholder height={300} label="School Photo Placeholder" />
+          {/* Hero photo — full-bleed, fills the right column */}
+          <div className="hero-photo-wrap anim-fade-up-3">
+            <img src={img7} alt="Queen of Peace Montessori students" className="hero-photo" />
+            <div className="hero-photo-overlay" />
           </div>
           <div className="hero-quote-block anim-fade-up-5">
             <blockquote>
@@ -211,11 +210,31 @@ export default function Home() {
           <blockquote style={{ borderLeft: "3px solid var(--gold)", paddingLeft: "1.25rem", fontStyle: "italic", color: "#3a3628", marginTop: "1.5rem" }}>
             "One test of the correctness of educational procedure is the happiness of the child." — Dr. Montessori
           </blockquote>
-          <div style={{ marginTop: "2rem" }}>
-            <PhotoPlaceholder height={220} label="Classroom / Community Photo" />
+          {/* Mission section photo */}
+          <div style={{ marginTop: "2rem" }} className="site-photo-frame">
+            <img src={img4} alt="Students learning together" className="site-photo" />
           </div>
         </div>
       </section>
+
+      {/* PHOTO GALLERY STRIP — 3 images across full width */}
+      <div className="photo-strip reveal">
+        <div className="photo-strip-item">
+          <img src={img32} alt="Program life" />
+        </div>
+        <div className="photo-strip-item">
+          <img src={img11} alt="Students at work" />
+        </div>
+        <div className="photo-strip-item photo-strip-item--overlay">
+          <img src={img5} alt="School community" />
+          <div className="photo-strip-caption">
+            <div className="section-label" style={{ color: "var(--gold-lt)" }}>Est. 2012</div>
+            <p style={{ fontFamily: "Cormorant Garamond, serif", fontStyle: "italic", color: "var(--cream)", fontSize: "1.15rem", lineHeight: 1.5 }}>
+              "Each student is received as a unique vocation — not a problem to be managed, but a soul to be formed."
+            </p>
+          </div>
+        </div>
+      </div>
 
       {/* PROGRAMS */}
       <section className="programs" id="programs">
@@ -332,8 +351,8 @@ export default function Home() {
             <p>This 70-year ecumenical program draws students to the Heart of Jesus through carefully prepared atrium materials, Scripture, liturgy, and prayer — meeting once per week in a quiet, contemplative setting.</p>
             <p>Saints, prophets, and men and women of virtue are studied in the context of a living chronological timeline — from Moses and Isaiah through the Church Fathers and into the modern day.</p>
             <p>Our daily rhythm opens and closes with student-led prayer services patterned after the Liturgy of the Mass, with Bible readings, Church Fathers, and sacred music.</p>
-            <div className="pillar-photo">
-              <PhotoPlaceholder height={200} label="Faith / Chapel Photo" />
+            <div className="site-photo-frame" style={{ marginTop: "2rem" }}>
+              <img src={img6} alt="Faith formation and chapel" className="site-photo" />
             </div>
           </div>
           <div className="pillar reveal">
@@ -344,8 +363,8 @@ export default function Home() {
             <p>The United States has lost half its farmers in 20 years. Two-thirds of those still farming are over 55. We believe the next generation must learn to grow food — not as nostalgia, but as stewardship of creation and human dignity.</p>
             <p>Students follow the lead of innovative regenerative farmers, learning profitable small-scale methods that can sustain families and communities. As Pope Benedict XVI reminded us: nourishment touches the fundamental right to life.</p>
             <p>St. Hildegard of Bingen — herbalist, prophetess, and gardener — prophesied a future time of <em>Viriditas</em>, a great Greenness. We take that vision seriously.</p>
-            <div className="pillar-photo">
-              <PhotoPlaceholder height={200} label="Farm / Students Working Photo" />
+            <div className="site-photo-frame" style={{ marginTop: "2rem" }}>
+              <img src={img5} alt="Students working on the farm" className="site-photo" />
             </div>
           </div>
         </div>
@@ -451,20 +470,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section style={{ background: "var(--parchment-dark)", padding: "5rem 2rem", textAlign: "center" }}>
-        <div className="reveal">
-          <div className="section-label">Don't Wait</div>
-          <div className="gold-line-center" />
-          <h2 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(2rem, 4vw, 3.5rem)", fontWeight: 400, color: "var(--forest)", marginBottom: "1rem", maxWidth: "700px", margin: "0 auto 1rem" }}>
+      {/* FINAL CTA with full-bleed background image */}
+      <section className="final-cta-section reveal">
+        <img src={img32} alt="" className="final-cta-bg" aria-hidden="true" />
+        <div className="final-cta-overlay" />
+        <div className="final-cta-content">
+          <div className="section-label" style={{ color: "var(--gold-lt)" }}>Don't Wait</div>
+          <div className="gold-line-center" style={{ background: "linear-gradient(90deg, transparent, var(--gold-lt), transparent)" }} />
+          <h2 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(2rem, 4vw, 3.5rem)", fontWeight: 300, color: "var(--cream)", marginBottom: "1rem", maxWidth: "700px", margin: "0 auto 1rem" }}>
             Enrollment closes when 10 students are enrolled
           </h2>
-          <p style={{ fontFamily: "Crimson Pro, serif", fontSize: "1.1rem", color: "#3a3628", maxWidth: "540px", margin: "0 auto 2.5rem" }}>
+          <p style={{ fontFamily: "Crimson Pro, serif", fontSize: "1.15rem", color: "var(--parchment)", maxWidth: "540px", margin: "0 auto 2.5rem", opacity: 0.9 }}>
             Give your child a formation that lasts a lifetime — faith, scholarship, and the dignity of real work.
           </p>
           <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
             <a className="cta-btn cta-btn-primary" href="#inquire" style={{ fontSize: "0.78rem", padding: "1.1rem 2.5rem" }}>Request Information →</a>
-            <a className="cta-btn cta-btn-outline" href="tel:5408107814" style={{ fontSize: "0.78rem", padding: "1.1rem 2.5rem", color: "var(--gold)", borderColor: "var(--gold)" }}>📞 Call 540-810-7814</a>
+            <a className="cta-btn" href="tel:5408107814" style={{ fontSize: "0.78rem", padding: "1.1rem 2.5rem", background: "transparent", border: "1px solid var(--gold-lt)", color: "var(--gold-lt)" }}>📞 Call 540-810-7814</a>
           </div>
         </div>
       </section>
