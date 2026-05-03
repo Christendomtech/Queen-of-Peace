@@ -284,10 +284,13 @@ nav.site-nav.scrolled { padding: 0.6rem 2rem; }
   margin-bottom: 1rem;
 }
 .hero-quote-block cite {
+  display: block;
   font-family: "Cinzel", serif;
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
   color: var(--gold);
+  margin-top: 0.75rem;
+  font-style: normal;
 }
 
 /* URGENCY BAND */
